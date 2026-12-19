@@ -9,6 +9,10 @@ InfoView.
 is under active development. Types, function signatures, and module
 structure may change without notice between versions.
 
+|                                    Compilation pipeline                                     |                                                 Wedges and gradients                                                 |                                                    Diagram morphing                                                     |
+| :-----------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------: |
+| <img src="docs/images/pipeline.png" alt="Lean compilation pipeline diagram" height="240" /> | <img src="docs/images/pizza.png" alt="Wedge and ring-wedge diagram with linear and radial gradients" height="240" /> | <img src="docs/images/morph.gif" alt="Animated morph between two named diagrams with shapes and arrows" height="240" /> |
+
 ## Core Concepts
 
 ### Composing Diagrams
@@ -46,6 +50,8 @@ the direction of composition to compute the exact displacement,
 producing tighter layouts for nonrectangular shapes. Envelopes compose
 naturally: the union of two envelopes is their pointwise maximum, and
 affine transformations act on envelopes through the adjugate matrix.
+
+<img src="docs/images/envelopes.png" alt="Shape envelopes visualized for a circle, rotated rectangle, star, and two circles composed at 45 degrees" width="460" />
 
 ### Names and Anchors
 
@@ -124,6 +130,8 @@ diagram with an appropriate envelope:
 
 All shapes are centered at the origin.
 
+<img src="docs/images/basic-shapes.png" alt="Core primitive shapes: rect, roundedRect, circle, ellipse, polygon, and star" width="560" />
+
 ### Extended Shapes
 
 The `Illuminate.Shapes` module provides additional shapes organized
@@ -142,6 +150,8 @@ All four accept an optional `label` parameter. When a label is
 provided, the shape grows to ensure the label fits inside, and the
 label is centered within the shape.
 
+<img src="docs/images/flowchart-shapes.png" alt="Flowchart shapes: diamond, parallelogram, trapezoid, and document" width="480" />
+
 #### Arrow and Chevron Shapes
 
 `Diagram.blockArrow` produces a pentagonal block arrow pointing right.
@@ -156,6 +166,8 @@ Three bent arrow shapes are available for routing indicators.
 `Diagram.squareBentArrow90` makes a sharp right-angle turn. All three
 accept `headWidth` and `headLength` parameters for the arrowhead, with
 defaults derived from the shaft width.
+
+<img src="docs/images/arrow-shapes.png" alt="Block, chevron, and bent arrow shapes" width="640" />
 
 #### Decorative Shapes
 
@@ -182,6 +194,8 @@ around an elliptical perimeter. The `puffs` parameter controls the
 number of bumps and the `puffSize` parameter (0 to 1) controls how far
 they bulge outward.
 
+<img src="docs/images/decorative-shapes.png" alt="Decorative shapes: heart, plus, stadium, cylinder, and cloud" width="500" />
+
 #### Bubble Shapes
 
 `Diagram.speechBubble` produces a rounded rectangle with a triangular
@@ -197,6 +211,8 @@ origin). They automatically compute the tail direction to point at the
 anchor. If the anchor falls inside the bubble body, a warning is
 emitted.
 
+<img src="docs/images/bubble-placement.png" alt="Speech and thought bubbles aimed at anchors on a star" width="280" />
+
 #### Math Operator Shapes
 
 Eight filled operator symbols are available: `opPlus`, `opMinus`,
@@ -206,6 +222,8 @@ and a `lineWidth` parameter (the thickness of the filled regions).
 When all operators are given the same `size`, they are proportioned to
 look visually consistent side by side. Each operator is drawn as a
 single closed path so that stroking does not produce internal lines.
+
+<img src="docs/images/operator-shapes.png" alt="Filled math operator shapes: +, -, ×, ÷, =, ≠, <, >" width="420" />
 
 ### Styled Text
 
@@ -219,6 +237,8 @@ respected:
 Diagram.styledText (base := { fontSize := 12 }) <|
   "The " ++ family "monospace" "List" ++ " type is " ++ bold "polymorphic" ++ "."
 ```
+
+<img src="docs/images/styled-text.png" alt="Rendered styled text: The List type is polymorphic." width="260" />
 
 The available combinators are:
 
@@ -272,6 +292,8 @@ Standard affine transformations are available through `Diagram.scale`,
 `Diagram.scaleXY`, `Diagram.rotate` (counterclockwise, in radians),
 `Diagram.hflip`, and `Diagram.vflip`.
 
+<img src="docs/images/transforms.png" alt="Affine transforms applied to an arrow shape: original, scale, rotate, hflip, vflip, and scaleXY" width="560" />
+
 Padding operations expand the envelope without changing the visual
 content. `Diagram.pad` adds uniform padding on all sides,
 `Diagram.padXY` adds horizontal and vertical padding independently,
@@ -311,6 +333,8 @@ U-shaped (double bend) connector, with an `offset` parameter
 controlling the position of the middle segment. All connection
 functions accept optional labels.
 
+<img src="docs/images/connections.png" alt="Curved labeled arrows with connect and trace-based boundary arrows with connectEdge" width="580" />
+
 ### Curly Brace Annotations
 
 `Diagram.curlyBrace` draws a curly brace centered at the origin,
@@ -323,6 +347,8 @@ envelope: `braceBelow`, `braceAbove`, `braceLeftOf`, and
 `braceRightOf` span the full extent of a diagram along the
 corresponding edge. The general `braceBy` places a brace along any
 direction.
+
+<img src="docs/images/curly-braces.png" alt="Lean coercion chain built with nested braceBelow annotations and connectL connectors" width="420" />
 
 ### Tree Layout
 
@@ -361,9 +387,13 @@ node names are invisible from outside and multiple trees can be
 composed without conflicts. Pass `name` to make the node names
 accessible under that namespace instead.
 
+<img src="docs/images/nary-tree.png" alt="Automatic n-ary rose tree layout" width="380" />
+
 The `proofTree` function provides a dedicated layout for natural
 deduction and sequent calculus proof trees, with horizontal inference
 lines and optional rule labels.
+
+<img src="docs/images/proof-tree.png" alt="Sequent calculus proof tree rendered with proofTree" width="480" />
 
 ### Style Helpers
 
@@ -401,12 +431,26 @@ def mySquare : Diagram Empty :=
 Nodes are created with labels, arranged in a grid, and connected by
 morphism arrows with optional labels and curvature.
 
+<img src="docs/images/commdiag.png" alt="Commutative square diagram rendered from the CommDiag DSL" width="190" />
+
 ### State Diagrams
 
 The `StateDiagram` module builds DFA and NFA state diagrams with
 configurable radius, spacing, colors, and font sizes. States are laid
 out on a horizontal line and connected by straight or curved edges
-with labeled transitions.
+with labeled transitions:
+
+```lean
+def dfaMod3 : Diagram Empty :=
+  let cfg : StateDiagramConfig := {}
+  overlay [
+    cfg.start 0, cfg.accept 0 "0", cfg.state 1 "1", cfg.state 2 "2",
+    cfg.loop 0 "0", cfg.edge 0 1 "1", cfg.arc 1 0 "1" (-38),
+    cfg.edge 1 2 "0", cfg.arc 2 1 "0" (-38), cfg.loop 2 "1"
+  ]
+```
+
+<img src="docs/images/state-diagram.png" alt="Three-state DFA accepting binary numbers divisible by 3" width="380" />
 
 ## Interactive Previews
 
@@ -464,6 +508,8 @@ like `fadeIn`, `fadeOut`, `crossFade`, `slide`, `animScale`, and
 Compiled animations can also be rendered to standalone HTML files
 (`CompiledAnimation.renderHTML`) or embedded in reveal.js
 presentations (`CompiledAnimation.renderRevealHTML`).
+
+<img src="docs/images/animate-bounce.gif" alt="Looping animation of a bouncing ball with squash deformation and dynamic shadow" width="200" />
 
 ## Module Overview
 
