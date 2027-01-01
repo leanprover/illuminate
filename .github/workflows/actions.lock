@@ -16,7 +16,7 @@ workflows:
         - 'astral-sh/setup-uv@v10.3.3'
         - 'docker/build-push-action@v7.4.0'
         - 'docker/setup-buildx-action@v4.4.1'
-        - 'leanprover/lean-action@v1.7.1'
+        - 'leanprover/lean-action@v1.8.0'
     '.github/workflows/copyright-header.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/ensure-format.yml':
@@ -81,9 +81,9 @@ dependencies:
         commit: 'sha1-f87e5991a6d7451dcb8d9637bfbc97413f497069'
         owner_id: 5429470
         repo_id: 288485773
-    'leanprover/lean-action@v1.7.1':
-        ref: 'v1.7.1'
-        commit: 'sha1-ba3fdfe5c4476c925da13bf11a005ddb47e47aee'
+    'leanprover/lean-action@v1.8.0':
+        ref: 'v1.8.0'
+        commit: 'sha1-841eaf6e2f0625d0822542fb7d8c2ebde453927c'
         owner_id: 7233018
         repo_id: 795738301
         uses:
